@@ -1,32 +1,20 @@
+// Set this value, then publish the site so every visitor sees the same status.
+const SERVER_ONLINE = false;
+const SERVER_ADDRESS = "kiansmp.play.hosting";
+
 const card = document.getElementById("statusCard");
-const toggle = document.getElementById("statusToggle");
 const statusText = document.getElementById("statusText");
-const toggleHint = document.getElementById("toggleHint");
+const serverAddressText = document.getElementById("serverAddressText");
 const copyAddress = document.getElementById("copyAddress");
 
-let isOnline = localStorage.getItem("minecraftServerStatus") === "online";
-
-function renderStatus() {
-  card.classList.toggle("online", isOnline);
-  toggle.setAttribute("aria-checked", String(isOnline));
-  statusText.textContent = isOnline ? "ONLINE" : "OFFLINE";
-  toggleHint.textContent = isOnline ? "Set server offline" : "Set server online";
-  localStorage.setItem("minecraftServerStatus", isOnline ? "online" : "offline");
-}
-
-toggle.addEventListener("click", () => {
-  isOnline = !isOnline;
-  renderStatus();
-});
+card.classList.toggle("online", SERVER_ONLINE);
+statusText.textContent = SERVER_ONLINE ? "ONLINE" : "OFFLINE";
+serverAddressText.textContent = SERVER_ADDRESS;
 
 copyAddress.addEventListener("click", async () => {
-  const address = "play.craftandchaos.net";
-  await navigator.clipboard.writeText(address);
-  const original = copyAddress.childNodes[0].textContent;
-  copyAddress.childNodes[0].textContent = " Copied! ";
+  await navigator.clipboard.writeText(SERVER_ADDRESS);
+  serverAddressText.textContent = "Copied!";
   window.setTimeout(() => {
-    copyAddress.childNodes[0].textContent = original;
+    serverAddressText.textContent = SERVER_ADDRESS;
   }, 1200);
 });
-
-renderStatus();

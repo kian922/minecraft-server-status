@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Minecraft Server Status</title>
+    <title>Kian's SMP Status</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%2370ad58%22/><rect y=%2210%22 width=%2232%22 height=%2222%22 fill=%22%23906441%22/></svg>" />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -12,7 +12,7 @@
       <section class="status-card" id="statusCard">
         <div class="topbar">
           <span class="prank-label">PRANK</span>
-          <span class="manual-label"><span></span> Manual status</span>
+          <span class="manual-label"><span></span> Status set by owner</span>
         </div>
 
         <div class="server-icon" aria-hidden="true">
@@ -21,10 +21,10 @@
         </div>
 
         <p class="eyebrow">MINECRAFT SERVER</p>
-        <h1>Craft &amp; Chaos</h1>
+        <h1>Kian's SMP</h1>
 
-        <div class="status-row">
-          <span class="status-dot" id="statusDot"></span>
+        <div class="status-row" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text" id="statusText">OFFLINE</span>
         </div>
 
@@ -33,7 +33,7 @@
         <div class="address">
           <span class="address-label">SERVER ADDRESS</span>
           <button class="address-value" id="copyAddress" type="button" title="Copy server address">
-            play.craftandchaos.net
+            <span id="serverAddressText">kiansmp.play.hosting</span>
             <span class="copy-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24">
                 <rect x="8" y="8" width="11" height="11" rx="2"></rect>
@@ -41,13 +41,6 @@
               </svg>
             </span>
           </button>
-        </div>
-
-        <div class="controls">
-          <button class="toggle" id="statusToggle" type="button" role="switch" aria-checked="false">
-            <span class="toggle-knob"></span>
-          </button>
-          <span id="toggleHint">Set server online</span>
         </div>
       </section>
     </main>
