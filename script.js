@@ -1,5 +1,5 @@
 // Set this value, then publish the site so every visitor sees the same status.
-const SERVER_ONLINE = false;
+const SERVER_ONLINE = true;
 const SERVER_ADDRESS = "kiansmp.play.hosting";
 
 const card = document.getElementById("statusCard");
