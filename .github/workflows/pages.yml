@@ -27,6 +27,8 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Add cache-busting version to status script
+        run: sed -i "s/__STATUS_VERSION__/${GITHUB_SHA}/" index.html
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
