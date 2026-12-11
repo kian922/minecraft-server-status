@@ -6,6 +6,7 @@
   --green: #65a74b;
   --green-dark: #3d7430;
   --red: #df6257;
+  --amber: #bf791e;
 }
 
 * {
@@ -194,6 +195,16 @@ h1 {
 
 .status-card.online .status-text {
   color: var(--green-dark);
+}
+
+.status-card.attack .status-dot {
+  background: #e2a443;
+  box-shadow: 0 0 0 5px rgba(226, 164, 67, 0.14);
+}
+
+.status-card.attack .status-text {
+  color: var(--amber);
+  letter-spacing: 0.04em;
 }
 
 .divider {

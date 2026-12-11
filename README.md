@@ -1,10 +1,16 @@
 # Minecraft Server Status
 
-A static status page for Kian's SMP. The prank label is visible on the page.
+A static status page for Kian's SMP. In prank mode, the page displays a PRANK label and a DDoS Attack status.
 
 ## Change the status for everyone
 
-Edit `script.js` and set `SERVER_ONLINE` to `true` when the server is online, or `false` when it's offline. Commit and push the change to `main` (or edit the file on GitHub). GitHub Pages deploys the updated page automatically. The displayed status is shared by all visitors once the deployment finishes; it is not saved separately in each visitor's browser.
+Edit `script.js` and set `SERVER_STATUS` to one of:
+
+- `"online"` — shows ONLINE without the prank label.
+- `"offline"` — shows OFFLINE without the prank label.
+- `"ddos"` — shows DDoS Attack with the PRANK label.
+
+Commit and push the change to `main` (or edit the file on GitHub). GitHub Pages deploys the updated page automatically. The displayed status is shared by all visitors once the deployment finishes; it is not saved separately in each visitor's browser.
 
 The server address is set by `SERVER_ADDRESS` in the same file. Update that constant if the address changes.
 

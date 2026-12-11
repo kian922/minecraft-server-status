@@ -1,14 +1,28 @@
-// Set this value, then publish the site so every visitor sees the same status.
-const SERVER_ONLINE = true;
+// Set to "online", "offline", or "ddos"; this controls the status for every visitor.
+const SERVER_STATUS = "online";
 const SERVER_ADDRESS = "kiansmp.play.hosting";
 
+const STATUS_OPTIONS = {
+  online: { label: "ONLINE", prank: false },
+  offline: { label: "OFFLINE", prank: false },
+  ddos: { label: "DDoS Attack", prank: true },
+};
+
+const selectedStatus = STATUS_OPTIONS[SERVER_STATUS];
+if (!selectedStatus) {
+  throw new Error(`Unknown SERVER_STATUS: ${SERVER_STATUS}`);
+}
+
 const card = document.getElementById("statusCard");
+const prankLabel = document.getElementById("prankLabel");
 const statusText = document.getElementById("statusText");
 const serverAddressText = document.getElementById("serverAddressText");
 const copyAddress = document.getElementById("copyAddress");
 
-card.classList.toggle("online", SERVER_ONLINE);
-statusText.textContent = SERVER_ONLINE ? "ONLINE" : "OFFLINE";
+card.classList.toggle("online", SERVER_STATUS === "online");
+card.classList.toggle("attack", SERVER_STATUS === "ddos");
+prankLabel.hidden = !selectedStatus.prank;
+statusText.textContent = selectedStatus.label;
 serverAddressText.textContent = SERVER_ADDRESS;
 
 copyAddress.addEventListener("click", async () => {
