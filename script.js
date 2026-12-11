@@ -1,5 +1,5 @@
 // Set to "online", "offline", or "ddos"; this controls the status for every visitor.
-const SERVER_STATUS = "offline";
+const SERVER_STATUS = "ddos";
 const SERVER_ADDRESS = "kiansmp.play.hosting";
 
 const STATUS_OPTIONS = {
