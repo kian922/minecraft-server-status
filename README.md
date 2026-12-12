@@ -1,6 +1,6 @@
 # Minecraft Server Status
 
-A static status page for Kian's SMP. In prank mode, the page displays a PRANK label and a DDoS Attack status.
+A static status page for Kian's SMP. In `ddos` prank mode, it shows the PRANK label and “DDoS Attack”, then changes after three seconds to a calm notice that the Minecraft server and website have been paused.
 
 ## Change the status for everyone
 
@@ -8,7 +8,7 @@ Edit `script.js` and set `SERVER_STATUS` to one of:
 
 - `"online"` — shows ONLINE without the prank label.
 - `"offline"` — shows OFFLINE without the prank label.
-- `"ddos"` — shows DDoS Attack with the PRANK label.
+- `"ddos"` — shows DDoS Attack with the PRANK label, then reveals the pause notice after three seconds.
 
 Commit and push the change to `main` (or edit the file on GitHub). GitHub Pages deploys the updated page automatically. The displayed status is shared by all visitors once the deployment finishes; it is not saved separately in each visitor's browser.
 

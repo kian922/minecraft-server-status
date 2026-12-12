@@ -15,7 +15,9 @@ if (!selectedStatus) {
 
 const card = document.getElementById("statusCard");
 const prankLabel = document.getElementById("prankLabel");
+const statusRow = document.getElementById("statusRow");
 const statusText = document.getElementById("statusText");
+const incidentNotice = document.getElementById("incidentNotice");
 const serverAddressText = document.getElementById("serverAddressText");
 const copyAddress = document.getElementById("copyAddress");
 
@@ -24,6 +26,13 @@ card.classList.toggle("attack", SERVER_STATUS === "ddos");
 prankLabel.hidden = !selectedStatus.prank;
 statusText.textContent = selectedStatus.label;
 serverAddressText.textContent = SERVER_ADDRESS;
+
+if (SERVER_STATUS === "ddos") {
+  window.setTimeout(() => {
+    statusRow.hidden = true;
+    incidentNotice.hidden = false;
+  }, 3000);
+}
 
 copyAddress.addEventListener("click", async () => {
   await navigator.clipboard.writeText(SERVER_ADDRESS);
