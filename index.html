@@ -9,30 +9,30 @@
     <link rel="stylesheet" href="incident.css" />
   </head>
   <body>
-    <main class="shell">
+    <main class="shell" id="pageShell">
       <section class="status-card" id="statusCard">
         <div class="topbar">
           <span class="prank-label" id="prankLabel" hidden>PRANK</span>
-          <span class="manual-label"><span></span> Status set by owner</span>
+          <span class="manual-label" data-prank-hide><span></span> Status set by owner</span>
         </div>
 
-        <div class="server-icon" aria-hidden="true">
+        <div class="server-icon" aria-hidden="true" data-prank-hide>
           <div class="grass"></div>
           <div class="dirt"></div>
         </div>
 
-        <p class="eyebrow">MINECRAFT SERVER</p>
-        <h1>Kian's SMP</h1>
+        <p class="eyebrow" data-prank-hide>MINECRAFT SERVER</p>
+        <h1 data-prank-hide>Kian's SMP</h1>
 
-        <div class="status-row" id="statusRow" aria-live="polite">
+        <div class="status-row" id="statusRow" aria-live="polite" data-prank-hide>
           <span class="status-dot" aria-hidden="true"></span>
           <span class="status-text" id="statusText">OFFLINE</span>
         </div>
         <p class="incident-notice" id="incidentNotice" role="status" hidden>This Minecraft server and website have been paused due to a DDoS attack.</p>
 
-        <div class="divider"></div>
+        <div class="divider" data-prank-hide></div>
 
-        <div class="address">
+        <div class="address" data-prank-hide>
           <span class="address-label">SERVER ADDRESS</span>
           <button class="address-value" id="copyAddress" type="button" title="Copy server address">
             <span id="serverAddressText">kiansmp.play.hosting</span>

@@ -1,18 +1,46 @@
+[data-prank-hide][hidden],
 #incidentNotice[hidden] {
-  display: none;
+  display: none !important;
 }
 
 .incident-notice {
-  margin: 6px 0 20px;
-  padding: 16px 18px;
+  width: min(440px, 100%);
+  margin: calc(100vh - 8px) auto 24px;
+  padding: 24px;
   border: 1px solid #e8e8e1;
   border-radius: 12px;
-  background: #f5f5f0;
+  background: #fffdf7;
+  box-shadow: 0 8px 26px rgba(44, 58, 43, 0.08);
   color: #555b53;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 550;
-  line-height: 1.6;
+  line-height: 1.65;
+  text-align: center;
   animation: notice-appear 420ms ease-out both;
+}
+
+.shell.prank-revealed {
+  display: block;
+  min-height: 100vh;
+  padding: 14px 24px;
+}
+
+.status-card.prank-revealed {
+  min-height: calc(100vh + 150px);
+  margin: 0 auto;
+  padding: 0 10px 24px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.status-card.prank-revealed .topbar {
+  position: sticky;
+  top: 14px;
+  z-index: 1;
+  height: 32px;
+  padding: 4px;
+  background: #e9eadf;
 }
 
 @keyframes notice-appear {
