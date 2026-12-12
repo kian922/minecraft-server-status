@@ -1,6 +1,6 @@
 # Minecraft Server Status
 
-A static status page for Kian's SMP. In `ddos` mode it shows the DDoS Attack status briefly, then reveals a longer service update. The page carries a small prank cue; the incident story is made up.
+A static status page for Kian's SMP. In `ddos` or `cyberattack` mode, it shows the selected status briefly, then reveals a service update with a link to a longer story. Both are manually set fictional pranks and include a small prank cue.
 
 ## Change the status for everyone
 
@@ -8,11 +8,12 @@ Edit `script.js` and set `SERVER_STATUS` to one of:
 
 - `"online"` — shows ONLINE without the prank label.
 - `"offline"` — shows OFFLINE without the prank label.
-- `"ddos"` — shows DDoS Attack with a small prank cue, then reveals the update and Learn more link after three seconds.
+- `"ddos"` — shows DDoS Attack, then a DDoS-themed update.
+- `"cyberattack"` — shows Cyberattack, then a cyberattack-themed update.
 
-Commit and push the change to `main` (or edit the file on GitHub). GitHub Pages deploys the updated page automatically. The displayed status is shared by all visitors once the deployment finishes; it is not saved separately in each visitor's browser.
+For either prank mode, the Learn more link opens a matching story. Commit and push the change to `main` (or edit the file on GitHub). GitHub Pages deploys the updated page automatically; the status is shared by all visitors after deployment.
 
-The server address is set by `SERVER_ADDRESS` in the same file. Update that constant if the address changes.
+The server address is set by `SERVER_ADDRESS` in `script.js`.
 
 ## Run locally
 
