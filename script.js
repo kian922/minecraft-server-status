@@ -61,15 +61,17 @@ if (selectedStatus.prank) {
     brandMasthead.hidden = false;
     incidentNotice.hidden = false;
 
-    window.setTimeout(() => {
-      pageShell.classList.add("glitching");
+    if (SERVER_STATUS === "cyberattack") {
       window.setTimeout(() => {
-        incidentNotice.hidden = true;
-        fakeDatabase.hidden = false;
-        pageShell.classList.remove("glitching");
-        pageShell.classList.add("database-revealed");
-      }, 700);
-    }, 3500);
+        pageShell.classList.add("glitching");
+        window.setTimeout(() => {
+          incidentNotice.hidden = true;
+          fakeDatabase.hidden = false;
+          pageShell.classList.remove("glitching");
+          pageShell.classList.add("database-revealed");
+        }, 700);
+      }, 3500);
+    }
   }, 3000);
 }
 
