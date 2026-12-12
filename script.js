@@ -36,6 +36,7 @@ const statusText = document.getElementById("statusText");
 const incidentNotice = document.getElementById("incidentNotice");
 const incidentSummary = document.getElementById("incidentSummary");
 const detailsLink = document.getElementById("detailsLink");
+const fakeDatabase = document.getElementById("fakeDatabase");
 const serverAddressText = document.getElementById("serverAddressText");
 const copyAddress = document.getElementById("copyAddress");
 
@@ -56,6 +57,16 @@ if (selectedStatus.prank) {
     pageShell.classList.add("prank-revealed");
     brandMasthead.hidden = false;
     incidentNotice.hidden = false;
+
+    window.setTimeout(() => {
+      pageShell.classList.add("glitching");
+      window.setTimeout(() => {
+        incidentNotice.hidden = true;
+        fakeDatabase.hidden = false;
+        pageShell.classList.remove("glitching");
+        pageShell.classList.add("database-revealed");
+      }, 700);
+    }, 3500);
   }, 3000);
 }
 

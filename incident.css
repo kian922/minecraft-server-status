@@ -1,6 +1,7 @@
 [data-prank-hide][hidden],
 #incidentNotice[hidden],
-#brandMasthead[hidden] {
+#brandMasthead[hidden],
+#fakeDatabase[hidden] {
   display: none !important;
 }
 
@@ -165,6 +166,147 @@
   text-align: center;
 }
 
+.database-window {
+  width: min(760px, 100%);
+  margin: max(48px, calc(100vh - 220px)) auto 32px;
+  padding: clamp(20px, 5vw, 34px);
+  border: 1px solid rgba(213, 214, 242, 0.18);
+  border-radius: 14px;
+  background: #171a2d;
+  box-shadow: 0 18px 44px rgba(8, 9, 20, 0.3);
+  color: #f0efff;
+  animation: database-open 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.database-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(218, 218, 243, 0.14);
+}
+
+.database-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c1c3de;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.database-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a7a2ff;
+  box-shadow: 0 0 0 4px rgba(167, 162, 255, 0.12);
+}
+
+.simulation-badge {
+  flex: 0 0 auto;
+  padding: 5px 8px;
+  border: 1px solid rgba(189, 185, 255, 0.35);
+  border-radius: 5px;
+  color: #d4d1ff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.database-window h2 {
+  margin: 22px 0 8px;
+  color: #fff;
+  font-size: clamp(20px, 5vw, 25px);
+  letter-spacing: -0.025em;
+}
+
+.database-explainer {
+  max-width: 650px;
+  margin: 0 0 20px;
+  color: #c7c7d8;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid rgba(218, 218, 243, 0.14);
+  border-radius: 9px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid rgba(218, 218, 243, 0.1);
+  white-space: nowrap;
+}
+
+th {
+  background: rgba(255, 255, 255, 0.035);
+  color: #aeadcd;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+td {
+  color: #e5e4f2;
+}
+
+td:last-child {
+  color: #c4c0ff;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.owner-record td:first-child {
+  color: #fff;
+  font-weight: 750;
+}
+
+.owner-tag {
+  margin-left: 6px;
+  color: #aeadcd;
+  font-size: 9px;
+}
+
+.database-footnote {
+  margin: 16px 0 0;
+  color: #aeadcd;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.shell.glitching {
+  animation: screen-glitch 700ms steps(2, end) both;
+}
+
+.shell.glitching .status-card {
+  filter: hue-rotate(35deg) contrast(1.12);
+  transform: translateX(3px);
+}
+
+.shell.database-revealed .status-card {
+  min-height: calc(100vh + 280px);
+}
+
+.shell.database-revealed .brand-masthead {
+  padding-bottom: 30px;
+}
+
 .details-page {
   min-height: 100vh;
   margin: 0;
@@ -285,36 +427,35 @@
 }
 
 @keyframes notice-appear {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes database-open {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes screen-glitch {
+  0%, 100% { transform: translateX(0); filter: none; }
+  15% { transform: translateX(-4px); filter: hue-rotate(50deg) contrast(1.3); }
+  32% { transform: translateX(3px); filter: hue-rotate(-35deg); }
+  48% { transform: translateX(-2px); filter: contrast(1.2); }
+  66% { transform: translateX(2px); filter: hue-rotate(25deg); }
 }
 
 @media (max-width: 480px) {
-  .status-card.prank-revealed {
-    padding-inline: 16px;
-  }
-
-  .brand-masthead {
-    padding: 40px 0 34px;
-  }
-
-  .incident-notice {
-    border-radius: 14px;
-  }
-
-  .details-card {
-    margin-top: 42px;
-  }
+  .status-card.prank-revealed { padding-inline: 16px; }
+  .brand-masthead { padding: 40px 0 34px; }
+  .incident-notice { border-radius: 14px; }
+  .database-window { padding: 18px 14px; }
+  .database-path { font-size: 9px; }
+  th, td { padding: 11px 9px; font-size: 10px; }
+  .details-card { margin-top: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .incident-notice {
-    animation: none;
-  }
+  .incident-notice,
+  .database-window,
+  .shell.glitching { animation: none; }
 }
