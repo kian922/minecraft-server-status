@@ -1,5 +1,5 @@
 // Set to "online", "offline", "ddos", or "cyberattack" for every visitor.
-const SERVER_STATUS = "cyberattack";
+const SERVER_STATUS = "ddos";
 const SERVER_ADDRESS = "kiansmp.play.hosting";
 
 const STATUS_OPTIONS = {
