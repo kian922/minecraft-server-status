@@ -158,6 +158,13 @@
   color: #292661;
 }
 
+.site-footer {
+  margin: 24px auto 0;
+  color: #bbbcd0;
+  font-size: 12px;
+  text-align: center;
+}
+
 .details-page {
   min-height: 100vh;
   margin: 0;
@@ -217,20 +224,6 @@
   box-shadow: 0 16px 42px rgba(23, 24, 48, 0.12);
 }
 
-.fiction-note {
-  margin: 0 0 28px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid #e8e7ef;
-  color: #656477;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.fiction-note strong {
-  color: #4c4a71;
-  font-weight: 700;
-}
-
 .details-card > h1 {
   margin: 0 0 14px;
   font-size: clamp(30px, 7vw, 44px);
@@ -283,8 +276,12 @@
   width: min(760px, 100%);
   margin: 20px auto 0;
   color: #68677b;
-  font-size: 13px;
+  font-size: 12px;
   text-align: center;
+}
+
+.details-footer span {
+  margin-left: 6px;
 }
 
 @keyframes notice-appear {
