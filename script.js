@@ -16,6 +16,7 @@ if (!selectedStatus) {
 const card = document.getElementById("statusCard");
 const pageShell = document.getElementById("pageShell");
 const prankLabel = document.getElementById("prankLabel");
+const brandMasthead = document.getElementById("brandMasthead");
 const statusText = document.getElementById("statusText");
 const incidentNotice = document.getElementById("incidentNotice");
 const serverAddressText = document.getElementById("serverAddressText");
@@ -34,6 +35,7 @@ if (SERVER_STATUS === "ddos") {
     });
     card.classList.add("prank-revealed");
     pageShell.classList.add("prank-revealed");
+    brandMasthead.hidden = false;
     incidentNotice.hidden = false;
   }, 3000);
 }
