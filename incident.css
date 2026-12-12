@@ -290,6 +290,22 @@ tr:last-child td {
   letter-spacing: 0.12em;
 }
 
+.database-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #d4d1ff;
+  font-size: 14px;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.database-details-link:hover {
+  color: #fff;
+}
+
 .shell.glitching {
   animation: screen-glitch 700ms steps(2, end) both;
 }

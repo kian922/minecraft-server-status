@@ -36,6 +36,7 @@ const statusText = document.getElementById("statusText");
 const incidentNotice = document.getElementById("incidentNotice");
 const incidentSummary = document.getElementById("incidentSummary");
 const detailsLink = document.getElementById("detailsLink");
+const databaseDetailsLink = document.getElementById("databaseDetailsLink");
 const fakeDatabase = document.getElementById("fakeDatabase");
 const serverAddressText = document.getElementById("serverAddressText");
 const copyAddress = document.getElementById("copyAddress");
@@ -48,7 +49,9 @@ serverAddressText.textContent = SERVER_ADDRESS;
 
 if (selectedStatus.prank) {
   incidentSummary.textContent = selectedStatus.summary;
-  detailsLink.href = `incident.html?type=${encodeURIComponent(SERVER_STATUS)}`;
+  const storyUrl = `incident.html?type=${encodeURIComponent(SERVER_STATUS)}`;
+  detailsLink.href = storyUrl;
+  databaseDetailsLink.href = storyUrl;
   window.setTimeout(() => {
     document.querySelectorAll("[data-prank-hide]").forEach((element) => {
       element.hidden = true;
